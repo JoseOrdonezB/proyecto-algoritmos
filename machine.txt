@@ -1,0 +1,49 @@
+# Estados
+states: q0,q1,q2,q3,q4,q5,q6,q7,q8,qaccept
+
+# Alfabeto de entrada
+input_alphabet: 1
+
+# Alfabeto de la cinta
+tape_alphabet: 1,X,0,_
+
+# Símbolo blanco
+blank: _
+
+# Estado inicial
+start_state: q0
+
+# Estado de aceptación
+accept_state: qaccept
+
+# Transiciones
+# formato:
+# estado_actual,simbolo_leido -> nuevo_estado,simbolo_escrito,movimiento
+
+transitions:
+q0,1 -> q1,1,R
+q0,_ -> qaccept,_,S
+
+q1,1 -> q1,1,R
+q1,_ -> q2,0,L
+
+q2,1 -> q3,1,R
+q2,X -> q2,X,L
+
+q3,1 -> q3,1,R
+q3,X -> q4,X,R
+
+q4,1 -> q4,1,R
+q4,0 -> q5,0,R
+
+q5,1 -> q5,1,R
+q5,_ -> q6,_,L
+
+q6,1 -> q6,1,L
+q6,0 -> q7,0,L
+
+q7,1 -> q7,1,L
+q7,X -> q8,1,R
+
+q8,1 -> q8,1,R
+q8,0 -> qaccept,0,S
