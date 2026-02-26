@@ -17,13 +17,13 @@ def parse_machine(file_path):
                 continue
 
             if line.startswith("states:"):
-                states = line.split(":")[1].split(",")
+                states = [s.strip() for s in line.split(":")[1].split(",")]
 
             elif line.startswith("input_alphabet:"):
-                input_alphabet = line.split(":")[1].split(",")
+                input_alphabet = [s.strip() for s in line.split(":")[1].split(",")]
 
             elif line.startswith("tape_alphabet:"):
-                tape_alphabet = line.split(":")[1].split(",")
+                tape_alphabet = [s.strip() for s in line.split(":")[1].split(",")]
 
             elif line.startswith("blank:"):
                 blank = line.split(":")[1]
