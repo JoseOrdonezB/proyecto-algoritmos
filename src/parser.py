@@ -51,21 +51,19 @@ def parse_machine(file_path):
                 state, symbol = left_parts
                 new_state, write_symbol, move = right_parts
 
-                # aceptar R, L o - (quedarse)
-                if move not in ["R", "L", "S", "-"]:
+                if move not in ("R", "L", "S", "-"):
                     raise ValueError(f"Movimiento inválido en transición: {line}")
 
                 transitions[(state, symbol)] = (new_state, write_symbol, move)
 
-    # Validaciones básicas
     if not states:
-        raise ValueError("No se definieron estados")
+        raise ValueError("No se definieron estados.")
     if start_state is None:
-        raise ValueError("No se definió start_state")
+        raise ValueError("No se definió start_state.")
     if accept_state is None:
-        raise ValueError("No se definió accept_state")
+        raise ValueError("No se definió accept_state.")
     if blank is None:
-        raise ValueError("No se definió símbolo blank")
+        raise ValueError("No se definió símbolo blank.")
 
     return {
         "states": states,
