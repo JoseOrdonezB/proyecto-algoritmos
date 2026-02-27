@@ -1,17 +1,33 @@
 from src.parser import parse_machine
-from src.tape import Tape
+from src.turing_machine import TuringMachine
 
-tape = Tape("111")
 
-print("Cinta inicial:", tape.get_tape())
-print("Cabeza:", tape.get_head_position())
+def main():
 
-print("Leer símbolo:", tape.read())
+    config = parse_machine("machine.txt")
 
-tape.move("R")
-print("Mover derecha -> cabeza:", tape.get_head_position())
+    tm = TuringMachine(
+        config["states"],
+        config["transitions"],
+        config["start_state"],
+        config["accept_state"],
+        config["blank"]
+    )
 
-tape.write("X")
-print("Escribir X")
+    user_input = input("Entrada en unario: ")
 
-print("Cinta final:", tape.get_tape())
+    tm.load_input(user_input)
+
+    final_tape = tm.run()
+
+    # limpiar cinta (quedarse solo con 1)
+    result_unary = "".join(c for c in final_tape if c == "1")
+
+    print("\nResultado Fibonacci")
+    print("-------------------")
+    print("Unario:", result_unary)
+    print("Decimal:", len(result_unary))
+
+
+if __name__ == "__main__":
+    main()
